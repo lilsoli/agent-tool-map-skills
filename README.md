@@ -1,30 +1,38 @@
 # Agent Tool Map
 
-Find APIs for a task, compare per-call prices and check the last recorded delivery outcome. The skill returns a shortlist from a public catalog snapshot. It never calls a seller or spends money.
+Find APIs, MCP servers and agent skills in one search. Compare free access, key requirements, commercial restrictions and prices before choosing an integration.
 
-## Try it
+## Install the skill
 
-Review [the skill](agent-tool-map/SKILL.md) first. With Node.js installed, run the following command in your project and select your agent.
+Review [SKILL.md](agent-tool-map/SKILL.md). With Node.js available, run this command in your project and choose your agent.
 
 ```sh
 npx skills add lilsoli/agent-tool-map-skills --skill agent-tool-map
 ```
 
-You can also [install from the project website](https://skills.agenttoolmap.com/) or copy the `agent-tool-map` folder into your agent's skills directory. Enable read-only HTTPS access to `agenttoolmap.com` if your client requires it. The skill needs no directory key or executable scripts.
+The skill needs read-only HTTPS access to agenttoolmap.com. It has no bundled scripts. No directory account, wallet or API key is required.
 
-- “Find three weather forecast APIs on Base costing at most 0.01 USDC per call. Compare providers whose last recorded purchase succeeded.”
-- “帮我找能做图片文字识别的 API，比较价格、支持的网络和最近一次交付记录。”
+## Try a task
 
-[Preview a forecast search](https://agenttoolmap.com/api/v1/search?channel=github&q=forecast&subcategory=data.weather&payment=base&currency=USDC&max_price=0.01&delivery=delivered&exclude_testnets=true&sort=price_asc&page_size=5) · [API guide](https://agenttoolmap.com/docs) · [Privacy](https://agenttoolmap.com/about#privacy)
+- [Compare PDF extraction tools](https://agenttoolmap.com/api/v2/search?channel=github&q=pdf%20extraction&page_size=5). Ask for one API, one MCP server and one skill, with sources.
+- [Find free exchange rate APIs](https://agenttoolmap.com/api/v2/search?channel=github&q=exchange%20rates&types=api&pricing=free&requires_api_key=false&page_size=5). Check usage limits before choosing.
+- [Compare paid weather forecasts](https://agenttoolmap.com/api/v1/search?channel=github&q=forecast&subcategory=data.weather&payment=base&currency=USDC&max_price=0.01&delivery=delivered&exclude_testnets=true&sort=price_asc&page_size=5). Compare per-call prices and the last recorded delivery.
+- 帮我找可以远程接入的 OCR 工具，分别说明费用、限制和来源。
 
-## What to expect
+## Connect a remote MCP client
 
-Only public keywords, filters and catalog IDs are needed. Keep secrets and private URLs out of searches. Directory queries are free. Third-party services may charge, and their prices or availability may change. Check with the provider before use.
+Add `https://agenttoolmap.com/mcp` as a Streamable HTTP server without authentication. Ask the client to call `search_services` with these arguments:
 
-The GitHub edition and the preview link use the fixed label `channel=github` to count requests by source. Agents may also send `X-Agent-Usage: agent`. These signals contain no user ID. Both can be omitted without affecting search.
+```json
+{"q":"pdf extraction","types":["api","mcp","skill"],"page_size":5}
+```
 
-目录查询免费，无需密钥。安装后可用中文按用途和预算查找接口。结果来自历史快照，第三方服务可能收费，使用前请向服务商确认价格和可用性。
+The six read-only tools support search, details, comparison, status, pricing and alternatives. This repository contains the client skill and instructions. The hosted server runs separately.
 
-GitHub 版本和预览链接附带固定的渠道名称，用于汇总各渠道的请求量。Agent 也可自愿声明用途。两项都不包含用户标识，均可省略。
+## Privacy and limitations
 
-Agent Tool Map filters, relabels, categorizes and ranks directory data from [nohumans.directory](https://nohumans.directory) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Probe and purchase records come from the source.
+Send public keywords only. The optional `channel=github` label and `X-Agent-Usage: agent` signal help count requests. Both can be omitted. Cross-day measurement requires separate [client opt-in](https://agenttoolmap.com/connect#agent-usage). Never put secrets or user identifiers in queries.
+
+This directory does not call providers, install tools or take payments. Third parties may charge. Unconfirmed prices are unknown. Review provider terms before use. Listings are filtered, classified and ranked from nohumans.directory (CC BY 4.0), Public APIs, MCP Registry and ClawHub.
+
+[Source register](https://agenttoolmap.com/sources) | [Integration guide](https://agenttoolmap.com/connect) | [OpenAPI](https://agenttoolmap.com/openapi.json) | [Privacy](https://agenttoolmap.com/about#privacy)
